@@ -1,7 +1,7 @@
 package jongwon.e_commerce.support.scenario;
 
 import jongwon.e_commerce.member.domain.Member;
-import jongwon.e_commerce.order.controller.Cart;
+import jongwon.e_commerce.order.domain.Cart;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 

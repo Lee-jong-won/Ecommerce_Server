@@ -1,4 +1,4 @@
-package jongwon.e_commerce.order.controller;
+package jongwon.e_commerce.order.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Builder;
@@ -7,31 +7,28 @@ import lombok.Getter;
 import java.util.List;
 
 @Getter
-@Builder
-public class Cart {
-
+public class CartCreate {
     private final String orderName;
-    private final String loginId;
-    private final List<CartLineItem> cartLineItems;
+    private final List<CartLineItemCreate> cartLineItemCreates;
+
     @Builder
-    public Cart(@JsonProperty("orderName")String orderName,
-                @JsonProperty("loginId")String loginId,
-                @JsonProperty("orderCreates")List<CartLineItem> cartLineItems
-                       ){
+    public CartCreate(@JsonProperty("orderName")String orderName,
+                @JsonProperty("cartLineItemCreates") List<CartLineItemCreate> cartLineItemCreates
+    ){
         this.orderName = orderName;
-        this.loginId = loginId;
-        this.cartLineItems = cartLineItems;
+        this.cartLineItemCreates = cartLineItemCreates;
     }
 
     @Getter
-    public static class CartLineItem {
+    public static class CartLineItemCreate {
+
         private Long productId;
         private String productName;
         private int orderPrice;
         private int stockQuantity;
 
         @Builder
-        public CartLineItem(
+        public CartLineItemCreate(
                 @JsonProperty("productId") Long productId,
                 @JsonProperty("productName") String productName,
                 @JsonProperty("orderPrice") int orderPrice,
@@ -42,4 +39,5 @@ public class Cart {
             this.stockQuantity = stockQuantity;
         }
     }
+
 }

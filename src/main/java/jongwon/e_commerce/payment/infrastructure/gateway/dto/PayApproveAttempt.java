@@ -11,7 +11,7 @@ import lombok.Setter;
 public class PayApproveAttempt {
 
     // [공통 필드]
-    private String orderId;
+    private String cartId;
     private String paymentKey;
     private String pgType;
     private long amount;
@@ -20,11 +20,11 @@ public class PayApproveAttempt {
 
     @Builder
     public PayApproveAttempt(@JsonProperty("paymentKey") String paymentKey,
-                             @JsonProperty("orderId")String orderId,
+                             @JsonProperty("cartId")String cartId,
                              @JsonProperty("pgType")String pgType,
                              @JsonProperty("amount")long amount){
         this.paymentKey = paymentKey;
-        this.orderId = orderId;
+        this.cartId = cartId;
         this.pgType = pgType;
         this.amount = amount;
     }

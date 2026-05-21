@@ -2,7 +2,7 @@ package jongwon.e_commerce.support.scenario;
 
 import jongwon.e_commerce.member.domain.Member;
 import jongwon.e_commerce.member.repository.MemberRepository;
-import jongwon.e_commerce.order.controller.Cart;
+import jongwon.e_commerce.order.domain.Cart;
 import jongwon.e_commerce.order.domain.Order;
 import jongwon.e_commerce.order.domain.OrderItem;
 import jongwon.e_commerce.order.repository.OrderRepository;

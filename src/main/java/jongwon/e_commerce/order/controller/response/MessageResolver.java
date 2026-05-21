@@ -1,4 +1,4 @@
-package jongwon.e_commerce.payment.controller.response;
+package jongwon.e_commerce.order.controller.response;
 
 import jongwon.e_commerce.payment.exception.PayErrorCode;
 

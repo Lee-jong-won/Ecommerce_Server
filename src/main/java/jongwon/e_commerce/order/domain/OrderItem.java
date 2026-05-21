@@ -14,19 +14,6 @@ public class OrderItem {
     private int orderPrice;
     private int orderQuantity;
 
-    //==생성 메소드==//
-    public static OrderItem createOrderItem(Long productId,
-                                            String productName,
-                                            int orderPrice,
-                                            int orderQuantity){
-        return OrderItem.builder().
-                productId(productId).
-                productName(productName).
-                orderPrice(orderPrice).
-                orderQuantity(orderQuantity).build();
-    }
-
-    //==비즈니스 로직==//
     public int calculateAmount(){
         return orderPrice * orderQuantity;
     }

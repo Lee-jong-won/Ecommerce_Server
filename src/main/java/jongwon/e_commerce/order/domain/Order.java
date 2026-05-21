@@ -1,24 +1,18 @@
 package jongwon.e_commerce.order.domain;
 
-import jongwon.e_commerce.member.domain.Member;
 import jongwon.e_commerce.order.application.OrderValidator;
-import jongwon.e_commerce.order.exception.EmptyOrderItemsException;
 import jongwon.e_commerce.order.exception.InvalidOrderStateException;
-import jongwon.e_commerce.order.exception.NotOrderOwnerException;
-import jongwon.e_commerce.payment.exception.InvalidAmountException;
 import lombok.Builder;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
 import static java.util.stream.Collectors.toList;
 
 @Getter
-@Builder
 public class Order {
 
     private Long id;
@@ -34,7 +28,7 @@ public class Order {
         this.orderStatus = orderStatus;
     }
 
-    public static int calculateTotalAmount(List<OrderItem> orderItems){
+    private int calculateTotalAmount(List<OrderItem> orderItems){
         int sum = 0;
         for(OrderItem orderItem : orderItems){
             sum += orderItem.calculateAmount();
@@ -42,28 +36,18 @@ public class Order {
         return sum;
     }
 
-    public static Order createOrder(Long memberId,
-                             LocalDateTime orderedAt,
-                             String orderId,
-                             List<OrderItem> orderItems,
-                             String orderName){
-        int totalAmount = calculateTotalAmount(orderItems);
-        Order order = Order.builder().
-                orderItems(orderItems).
-                memberId(memberId).
-                orderedAt(orderedAt).
-                orderId(orderId).
-                totalAmount(totalAmount).
-                orderedAt(orderedAt).
-                orderName(orderName).build();
-        return order;
-    }
-
-    public static String createOrderId(){
-        String timestamp = DateTimeFormatter.ofPattern("yyyyMMddHHmmssSSS")
-                .format(LocalDateTime.now());
-        String random = UUID.randomUUID().toString().substring(0, 8);
-        return "ORD-" + timestamp + "-" + random;
+    @Builder
+    public Order(Long memberId,
+                 LocalDateTime orderedAt,
+                 String orderId,
+                 List<OrderItem> orderItems,
+                 String orderName){
+        this.memberId = memberId;
+        this.orderedAt = orderedAt;
+        this.orderId = orderId;
+        this.orderItems = orderItems;
+        this.orderName = orderName;
+        this.totalAmount = calculateTotalAmount(orderItems);
     }
 
     public List<Long> getProductIds(){

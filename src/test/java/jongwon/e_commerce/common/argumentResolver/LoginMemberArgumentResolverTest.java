@@ -1,8 +1,6 @@
 package jongwon.e_commerce.common.argumentResolver;
 
 import jongwon.e_commerce.common.controller.ExceptionControllerAdvice;
-import jongwon.e_commerce.common.controller.TestCommonController;
-import jongwon.e_commerce.config.TestControllerConfig;
 import jongwon.e_commerce.member.application.MemberService;
 import jongwon.e_commerce.member.domain.MemberCreate;
 import jongwon.e_commerce.mock.fake.FakeMemberRepository;

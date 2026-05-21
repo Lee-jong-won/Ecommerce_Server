@@ -4,7 +4,7 @@ import jongwon.e_commerce.payment.exception.PayErrorCode;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static jongwon.e_commerce.payment.controller.response.MessageResolver.resolve;
+import static jongwon.e_commerce.order.controller.response.MessageResolver.resolve;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
 class MessageResolverTest {

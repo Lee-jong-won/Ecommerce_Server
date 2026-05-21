@@ -2,8 +2,7 @@ package jongwon.e_commerce.large;
 
 
 import jongwon.e_commerce.member.repository.MemberRepository;
-import jongwon.e_commerce.order.controller.OrderResponse;
-import jongwon.e_commerce.order.controller.Cart;
+import jongwon.e_commerce.order.domain.Cart;
 import jongwon.e_commerce.product.repository.ProductRepository;
 import jongwon.e_commerce.support.scenario.PrepareOrderData;
 import jongwon.e_commerce.support.scenario.TestDataFactory;
@@ -21,7 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ActiveProfiles("test")
-public class OrderControllerTest {
+public class OrderReservationControllerTest {
 
     @Autowired
     MemberRepository memberRepository;
@@ -41,7 +40,7 @@ public class OrderControllerTest {
     void testOrderApi(){
         // given
         PrepareOrderData prepareOrderData = TestDataFactory.prepareOrder(memberRepository, productRepository);
-        Cart cart = new Cart("order1", "testUser", prepareOrderData.getCartLineItems());
+        Cart cart = new Cart("order1",  "testUser", prepareOrderData.getCartLineItems());
 
         // when
         ResponseEntity<OrderResponse> response = restClient.post()

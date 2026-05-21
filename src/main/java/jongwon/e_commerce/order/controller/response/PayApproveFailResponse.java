@@ -1,4 +1,4 @@
-package jongwon.e_commerce.payment.controller.response;
+package jongwon.e_commerce.order.controller.response;
 
 import lombok.Builder;
 import lombok.Getter;

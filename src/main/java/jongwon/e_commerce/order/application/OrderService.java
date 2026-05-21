@@ -1,6 +1,6 @@
 package jongwon.e_commerce.order.application;
 
-import jongwon.e_commerce.order.controller.Cart;
+import jongwon.e_commerce.order.domain.Cart;
 import jongwon.e_commerce.order.domain.Order;
 import jongwon.e_commerce.order.domain.OrderItem;
 import jongwon.e_commerce.order.repository.OrderRepository;
@@ -19,28 +19,30 @@ public class OrderService {
     private final OrderValidator orderValidator;
 
     @Transactional
-    public Order placeOrder(Long orderRequestId, Cart cart){
-        Order order = mapFrom(orderRequestId, cart);
+    public void placeOrder(Long requesterId,
+                           String orderId,
+                           Cart cart){
+        Order order = mapFrom(requesterId, orderId, cart);
         order.place(orderValidator);
-        return orderRepository.save(order);
+        orderRepository.save(order);
     }
 
-    private Order mapFrom(Long orderRequesterId, Cart cart){
-        // 주문 생성
-        Order order = Order.createOrder(orderRequesterId,
-                LocalDateTime.now(),
-                Order.createOrderId(),
-                cart.getCartLineItems().stream().map(this::toOrderItem).collect(Collectors.toList()),
-                cart.getOrderName());
-
-        return order;
+    private Order mapFrom(Long requesterId,
+                          String orderId,
+                          Cart cart){
+        return Order.builder().
+                memberId(requesterId).
+                orderedAt(LocalDateTime.now()).
+                orderId(orderId).orderItems(cart.getCartLineItems().
+                        stream().map(this::toOrderItem).collect(Collectors.toList())).
+                orderName(cart.getOrderName()).build();
     }
 
     private OrderItem toOrderItem(Cart.CartLineItem cartLineItem){
-        return OrderItem.createOrderItem(
-                cartLineItem.getProductId(),
-                cartLineItem.getProductName(),
-                cartLineItem.getOrderPrice(),
-                cartLineItem.getStockQuantity());
+        return OrderItem.builder().
+                productId(cartLineItem.getProductId()).
+                productName(cartLineItem.getProductName()).
+                orderPrice(cartLineItem.getOrderPrice()).
+                orderQuantity(cartLineItem.getStockQuantity()).build();
     }
 }
