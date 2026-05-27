@@ -1,6 +1,7 @@
 package jongwon.e_commerce.order.application.cart;
 
 import jongwon.e_commerce.order.domain.Cart;
+import jongwon.e_commerce.order.exception.EmptyCartLineItemsException;
 import jongwon.e_commerce.order.exception.EmptyOrderItemsException;
 import jongwon.e_commerce.product.domain.Product;
 import jongwon.e_commerce.product.exception.ProductNameChangedException;
@@ -22,7 +23,7 @@ public class CartValidator {
     public void validate(Cart cart){ validate(cart, getProducts(cart));}
     void validate(Cart cart, Map<Long, Product> products){
         if(cart.getCartLineItems().isEmpty())
-            throw new EmptyOrderItemsException("장바구니 항목이 비어 있습니다");
+            throw new EmptyCartLineItemsException("장바구니 항목이 비어 있습니다");
 
         for(Cart.CartLineItem cartLineItem : cart.getCartLineItems()){
             validateCartLineItem(cartLineItem, products.get(cartLineItem.getProductId()));
@@ -33,7 +34,7 @@ public class CartValidator {
         if(product.getProductPrice() != cartLineItem.getOrderPrice())
             throw new ProductPriceChangedException(cartLineItem.getOrderPrice(), product.getProductPrice());
 
-        if(product.getProductName() != cartLineItem.getProductName())
+        if(!product.getProductName().equals(cartLineItem.getProductName()))
             throw new ProductNameChangedException(cartLineItem.getProductName(), product.getProductName());
     }
 

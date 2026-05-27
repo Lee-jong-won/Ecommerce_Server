@@ -4,7 +4,6 @@ import jongwon.e_commerce.product.domain.Product;
 import lombok.Builder;
 import lombok.Getter;
 
-@Builder
 @Getter
 public class OrderItem {
 
@@ -16,6 +15,24 @@ public class OrderItem {
 
     public int calculateAmount(){
         return orderPrice * orderQuantity;
+    }
+
+    public OrderItem(Long productId, String productName, int orderPrice, int orderQuantity){
+        this(null, productId, productName, orderPrice, orderQuantity);
+    }
+
+    @Builder
+    public OrderItem(
+            Long orderItemId,
+            Long productId,
+            String productName,
+            int orderPrice,
+            int orderQuantity) {
+        this.orderItemId = orderItemId;
+        this.productId = productId;
+        this.productName = productName;
+        this.orderPrice = orderPrice;
+        this.orderQuantity = orderQuantity;
     }
 
 }

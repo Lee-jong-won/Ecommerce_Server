@@ -1,7 +1,7 @@
 package jongwon.e_commerce.mock.stub;
 
 
-import jongwon.e_commerce.payment.infrastructure.gateway.dto.result.PayResult;
+import jongwon.e_commerce.payment.application.gateway.dto.result.PayResult;
 
 public class StubPaymentApprovalService {
 

@@ -71,8 +71,8 @@ CREATE TABLE order_item(
     CONSTRAINT uq_fk_order_id_fk_product_id UNIQUE (fk_order_id, fk_product_id)
 );
 
--- 5. pay 테이블
-CREATE TABLE pay (
+-- 5. paymentLedger 테이블
+CREATE TABLE paymentLedger (
     pay_id BIGINT  NOT NULL AUTO_INCREMENT, -- 결제 ID (PK)
     fk_order_id BIGINT  NOT NULL,    -- 주문 ID (FK, Unique)
     payment_id VARCHAR(255) NOT NULL, -- PG사에서 만들어주는 식별 ID
@@ -101,7 +101,7 @@ CREATE TABLE mobile_phone_pay_detail(
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, -- 레코드가 업데이트 된 시각
 
     PRIMARY KEY (id),
-    CONSTRAINT fk_phone_pay_detail_pay FOREIGN KEY (fk_pay_id) REFERENCES pay(pay_id),
+    CONSTRAINT fk_phone_pay_detail_pay FOREIGN KEY (fk_pay_id) REFERENCES paymentLedger(pay_id),
     CONSTRAINT uq_fk_pay_id UNIQUE (fk_pay_id)
 );
 

@@ -6,6 +6,7 @@ import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import jongwon.e_commerce.common.exception.UnauthorizedException;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
@@ -18,8 +19,7 @@ public class JwtTokenizer {
     private final SecretKey secretKey;
     private final long accessTokenExpirationPeriod = 1000L * 60 * 30; // 30분
 
-    public JwtTokenizer() {
-        String secretString = "yourSecretKeySecretKeySecretKeySecretKeySecretKeySecretKey";
+    public JwtTokenizer(@Value("${jwt.secret}") String secretString) {
         this.secretKey = Keys.hmacShaKeyFor(secretString.getBytes(StandardCharsets.UTF_8));
     }
 

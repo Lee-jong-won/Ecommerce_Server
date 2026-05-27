@@ -8,14 +8,12 @@ import java.util.List;
 
 @Getter
 public class CartCreate {
-    private final String orderName;
     private final List<CartLineItemCreate> cartLineItemCreates;
 
     @Builder
-    public CartCreate(@JsonProperty("orderName")String orderName,
+    public CartCreate(
                 @JsonProperty("cartLineItemCreates") List<CartLineItemCreate> cartLineItemCreates
     ){
-        this.orderName = orderName;
         this.cartLineItemCreates = cartLineItemCreates;
     }
 

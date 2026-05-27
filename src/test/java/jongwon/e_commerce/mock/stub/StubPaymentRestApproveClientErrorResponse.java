@@ -1,8 +1,9 @@
 package jongwon.e_commerce.mock.stub;
 
-import jongwon.e_commerce.payment.infrastructure.gateway.dto.PayApproveAttempt;
-import jongwon.e_commerce.payment.infrastructure.gateway.PaymentClient;
-import jongwon.e_commerce.payment.infrastructure.gateway.dto.result.PayResult;
+import jongwon.e_commerce.payment.application.gateway.dto.PayOrderAttempt;
+import jongwon.e_commerce.payment.application.gateway.PaymentClient;
+import jongwon.e_commerce.payment.application.gateway.dto.result.PayResult;
+import jongwon.e_commerce.payment.domain.PayRequest;
 import org.springframework.http.HttpHeaders;
 import org.springframework.web.client.RestClientResponseException;
 
@@ -11,7 +12,7 @@ import java.nio.charset.StandardCharsets;
 public class StubPaymentRestApproveClientErrorResponse implements PaymentClient {
 
     @Override
-    public PayResult callPayApprovalApi(PayApproveAttempt request) {
+    public PayResult callPayApprovalApi(PayRequest request) {
         String body = """
         {
             "code" : "INVALID_REJECT_CARD",

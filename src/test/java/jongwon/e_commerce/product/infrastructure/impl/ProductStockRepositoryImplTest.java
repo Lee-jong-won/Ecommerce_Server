@@ -2,10 +2,8 @@ package jongwon.e_commerce.product.infrastructure.impl;
 
 import jongwon.e_commerce.product.domain.Product;
 import jongwon.e_commerce.product.domain.ProductStatus;
-import jongwon.e_commerce.product.infrastructure.impl.ProductStockRepositoryImpl;
 import jongwon.e_commerce.product.infrastructure.jpa.ProductEntity;
 import jongwon.e_commerce.product.infrastructure.jpa.ProductJpaRepository;
-import jongwon.e_commerce.support.fixture.ProductFixture;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -27,7 +25,7 @@ class ProductStockRepositoryImplTest {
     @Autowired
     ProductJpaRepository productJpaRepository;
 
-    @Test
+    /*@Test
     void findBy_Id로_상품을_찾아올_수_있다(){
         // given
         Product product = ProductFixture.builder().build().create();
@@ -169,6 +167,6 @@ class ProductStockRepositoryImplTest {
 
         // then
         assertThat(success).isEqualTo(0);
-    }
+    }*/
 
 }

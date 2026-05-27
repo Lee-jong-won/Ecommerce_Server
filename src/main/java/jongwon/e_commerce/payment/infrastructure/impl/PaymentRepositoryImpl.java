@@ -1,9 +1,9 @@
 package jongwon.e_commerce.payment.infrastructure.impl;
 
 import jongwon.e_commerce.common.exception.ResourceNotFoundException;
-import jongwon.e_commerce.payment.domain.Pay;
-import jongwon.e_commerce.payment.infrastructure.jpa.PaymentJpaRepository;
-import jongwon.e_commerce.payment.infrastructure.jpa.entity.PayEntity;
+import jongwon.e_commerce.payment.domain.PaymentLedger;
+import jongwon.e_commerce.payment.infrastructure.jpa.PaymentLedgeJpaRepository;
+import jongwon.e_commerce.payment.infrastructure.jpa.entity.PaymentLedgeEntity;
 import jongwon.e_commerce.payment.repository.PaymentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Primary;
@@ -18,36 +18,36 @@ import java.util.Optional;
 @Transactional(readOnly = true)
 public class PaymentRepositoryImpl implements PaymentRepository {
 
-    private final PaymentJpaRepository paymentJpaRepository;
+    private final PaymentLedgeJpaRepository paymentLedgeJpaRepository;
 
     // 결제 공통 정보 저장
     @Override
     @Transactional
-    public Pay save(Pay pay) {
-        return paymentJpaRepository.save(PayEntity.from(pay)).toModel();
+    public PaymentLedger save(PaymentLedger paymentLedger) {
+        return paymentLedgeJpaRepository.save(PaymentLedgeEntity.from(paymentLedger)).toModel();
     }
 
     @Override
-    public Optional<Pay> findById(long id) {
-        return paymentJpaRepository.findById(id).map(PayEntity::toModel);
+    public Optional<PaymentLedger> findById(long id) {
+        return paymentLedgeJpaRepository.findById(id).map(PaymentLedgeEntity::toModel);
     }
 
     @Override
-    public Pay getById(Long id) {
+    public PaymentLedger getById(Long id) {
         return findById(id).orElseThrow(
-                () -> new ResourceNotFoundException("Pay", id)
+                () -> new ResourceNotFoundException("PaymentLedger", id)
         );
     }
 
     @Override
-    public Optional<Pay> findByPayRequestId(long payRequestId) {
-        return paymentJpaRepository.findByPayRequestId(payRequestId).map(PayEntity::toModel);
+    public Optional<PaymentLedger> findByPayRequestId(long payRequestId) {
+        return paymentLedgeJpaRepository.findByPayRequestId(payRequestId).map(PaymentLedgeEntity::toModel);
     }
 
     @Override
-    public Pay getByPayRequestId(long payRequestId) {
+    public PaymentLedger getByPayRequestId(long payRequestId) {
         return findByPayRequestId(payRequestId).orElseThrow(
-                () -> new ResourceNotFoundException("Pay", payRequestId)
+                () -> new ResourceNotFoundException("PaymentLedger", payRequestId)
         );
     }
 

@@ -1,18 +1,17 @@
 package jongwon.e_commerce.order.controller;
 
 import jongwon.e_commerce.common.authorization.MemberContextHolder;
-import jongwon.e_commerce.order.application.cart.CartStore;
 import jongwon.e_commerce.order.application.OrderService;
-import jongwon.e_commerce.order.domain.Cart;
+import jongwon.e_commerce.payment.application.approve.PayRequestService;
 import jongwon.e_commerce.payment.application.approve.PaymentApprovalService;
 import jongwon.e_commerce.order.controller.response.MessageResolver;
 import jongwon.e_commerce.order.controller.response.PayApproveFailResponse;
-import jongwon.e_commerce.order.controller.response.PayApproveSuccessResponse;
+import jongwon.e_commerce.payment.domain.PayRequest;
 import jongwon.e_commerce.payment.exception.PayClientException;
 import jongwon.e_commerce.payment.exception.PayGatewayException;
 import jongwon.e_commerce.payment.exception.PayServerException;
 import jongwon.e_commerce.payment.exception.PayUnknownOutcomeException;
-import jongwon.e_commerce.payment.infrastructure.gateway.dto.PayApproveAttempt;
+import jongwon.e_commerce.payment.application.gateway.dto.PayOrderAttempt;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,26 +22,16 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/order/")
 public class OrderController {
 
-    private final CartStore cartStore;
     private final OrderService orderService;
+    private final PayRequestService payRequestService;
     private final PaymentApprovalService paymentApprovalService;
 
     @PostMapping
-    public ResponseEntity<PayApproveSuccessResponse> order(@RequestBody PayApproveAttempt attempt){
-        // 주문 예약 시, 만들어진 Cart 조회
-        Cart cart = cartStore.get(attempt.getCartId());
-
-        // 주문 데이터 생성
-        orderService.placeOrder(
-                MemberContextHolder.getMemberId(),
-                attempt.getCartId(),
-                cart);
-
-        // 결제 진행
-        PayApproveSuccessResponse responseBody = PayApproveSuccessResponse.from(
-                paymentApprovalService.approvePayment(cart.getTotalAmount(), attempt));
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(responseBody);
+    public ResponseEntity<Void> order(@RequestBody PayOrderAttempt attempt){
+        orderService.placeOrder(MemberContextHolder.getMemberId(), attempt.getCartId() );
+        PayRequest payRequest = payRequestService.placePayRequest(attempt);
+        paymentApprovalService.approvePayment(payRequest);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     @ExceptionHandler(PayClientException.class)

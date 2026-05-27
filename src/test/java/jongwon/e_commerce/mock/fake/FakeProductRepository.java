@@ -6,6 +6,8 @@ import jongwon.e_commerce.product.repository.ProductRepository;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 public class FakeProductRepository implements ProductRepository {
 
@@ -22,7 +24,6 @@ public class FakeProductRepository implements ProductRepository {
                     .productStatus(product.getProductStatus())
                     .stockQuantity(product.getStockQuantity())
                     .build();
-
             data.add(newProduct);
             return newProduct;
         } else {
@@ -44,7 +45,12 @@ public class FakeProductRepository implements ProductRepository {
         );
     }
 
-    public void clearData(){
-        data.clear();
+    @Override
+    public List<Product> findAllById(Iterable<Long> iterable) {
+        Set<Long> idSet = StreamSupport.stream(iterable.spliterator(), false)
+                .collect(Collectors.toSet());
+        return data.stream()
+                .filter(product -> idSet.contains(product.getProductId()))
+                .toList();
     }
 }

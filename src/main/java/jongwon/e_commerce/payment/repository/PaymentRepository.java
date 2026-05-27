@@ -1,13 +1,13 @@
 package jongwon.e_commerce.payment.repository;
 
-import jongwon.e_commerce.payment.domain.Pay;
+import jongwon.e_commerce.payment.domain.PaymentLedger;
 
 import java.util.Optional;
 
 public interface PaymentRepository {
-    Pay save(Pay pay);
-    Optional<Pay> findById(long id);
-    Pay getById(Long id);
-    Optional<Pay> findByPayRequestId(long payRequestId);
-    Pay getByPayRequestId(long payRequestId);
+    PaymentLedger save(PaymentLedger paymentLedger);
+    Optional<PaymentLedger> findById(long id);
+    PaymentLedger getById(Long id);
+    Optional<PaymentLedger> findByPayRequestId(long payRequestId);
+    PaymentLedger getByPayRequestId(long payRequestId);
 }

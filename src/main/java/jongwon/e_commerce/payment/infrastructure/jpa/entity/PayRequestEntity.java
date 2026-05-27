@@ -1,9 +1,7 @@
 package jongwon.e_commerce.payment.infrastructure.jpa.entity;
 
 import jakarta.persistence.*;
-import jongwon.e_commerce.order.infrastructure.jpa.entity.OrderEntity;
 import jongwon.e_commerce.payment.domain.PGType;
-import jongwon.e_commerce.payment.domain.Pay;
 import jongwon.e_commerce.payment.domain.PayRequest;
 import jongwon.e_commerce.payment.domain.PayStatus;
 import lombok.Getter;
@@ -34,8 +32,12 @@ public class PayRequestEntity {
     @Enumerated(EnumType.STRING)
     private PGType pgType;
 
+    @Column(name = "tid")
+    private String tid;
+
     @Column(name = "order_id")
     private Long orderId;
+
 
     public static PayRequestEntity from(PayRequest payRequest){
             PayRequestEntity jpaEntity = new PayRequestEntity();
@@ -46,6 +48,7 @@ public class PayRequestEntity {
             jpaEntity.paymentKey = payRequest.getPaymentKey();
             jpaEntity.pgType = payRequest.getPgType();
             jpaEntity.orderId = payRequest.getOrderId();
+            jpaEntity.tid = payRequest.getTid();
 
             return jpaEntity;
     }
@@ -59,6 +62,7 @@ public class PayRequestEntity {
                 payStatus(payStatus).
                 pgType(pgType).
                 orderId(orderId).
+                tid(tid).
                 build();
     }
 }

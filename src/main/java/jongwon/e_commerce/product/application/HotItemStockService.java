@@ -10,8 +10,8 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class HotItemStockService implements StockService{
     @Override
-    public boolean support(Product product) {
-        return product.getOriginalProductId() != null;
+    public boolean support(Long productId) {
+        return false;
     }
 
     @Override

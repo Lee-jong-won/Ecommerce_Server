@@ -11,13 +11,11 @@ import lombok.Getter;
 public class MemberResponse {
 
     private String memberName;
-    private String addr;
-
+    private String loginId;
 
     public static MemberResponse from(Member member){
         return MemberResponse.builder().
                 memberName(member.getMemberName())
-                .addr(member.getAddr()).build();
+                .loginId(member.getLoginId()).build();
     }
-
 }

@@ -30,11 +30,8 @@ public class OrderEntity {
     @JoinColumn(name = "order_id")
     private List<OrderItemEntity> orderItemEntities = new ArrayList<>();
 
-    @Column(name = "order_name", nullable = false)
-    private String orderName;
-
     @Column(name = "ordered_at", nullable = false)
-    private LocalDateTime orderedAt;
+    private long orderedAt;
 
     @Column(name = "order_status", nullable = false, length = 20)
     @Enumerated(EnumType.STRING)
@@ -50,7 +47,6 @@ public class OrderEntity {
         orderEntity.id = order.getId();
         orderEntity.orderId = order.getOrderId();
         orderEntity.memberId = order.getMemberId();
-        orderEntity.orderName = order.getOrderName();
         orderEntity.orderStatus = order.getOrderStatus();
         orderEntity.totalAmount = order.getTotalAmount();
         orderEntity.orderedAt = order.getOrderedAt();
@@ -69,7 +65,6 @@ public class OrderEntity {
                 .id(id)
                 .orderId(orderId)
                 .orderedAt(orderedAt)
-                .orderName(orderName)
                 .totalAmount(totalAmount)
                 .orderStatus(orderStatus)
                 .orderItems(orderItemEntities.stream().map(OrderItemEntity::toModel).toList())

@@ -1,6 +1,6 @@
 package jongwon.e_commerce.medium;
 
-import jongwon.e_commerce.payment.infrastructure.gateway.dto.PayApproveAttempt;
+import jongwon.e_commerce.payment.application.gateway.dto.PayOrderAttempt;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import tools.jackson.databind.ObjectMapper;
@@ -20,7 +20,7 @@ public class MockServerCommunicationTest {
     // @Test
     void mockPG로부터_응답이_돌아옴() throws Exception {
         // given
-        PayApproveAttempt request = new PayApproveAttempt("a4CWyWY5m89PNh7xJwhk1",
+        PayOrderAttempt request = new PayOrderAttempt("a4CWyWY5m89PNh7xJwhk1",
                 "5EnNZRJGvaBX7zk2yd8ydw26XvwXkLrx9POLqKQjmAw4b0e1",
                 "TOSS",10000);
 

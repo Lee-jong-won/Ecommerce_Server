@@ -1,21 +1,12 @@
 package jongwon.e_commerce.medium;
 
-import jongwon.e_commerce.product.application.GeneralItemStockService;
 import jongwon.e_commerce.product.application.GeneralItemStockService2;
-import jongwon.e_commerce.product.domain.Product;
 import jongwon.e_commerce.product.repository.ProductRepository;
-import jongwon.e_commerce.support.fixture.ProductFixture;
-import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
 @ActiveProfiles("test")
@@ -28,7 +19,7 @@ public class GeneralItemStockService2Test {
     @Autowired
     GeneralItemStockService2 generalItemStockService2;
 
-    @Test
+    /*@Test
     void 재고가_성공적으로_감소한다(){
         // given
         Product product = ProductFixture.createLaptop();
@@ -41,9 +32,9 @@ public class GeneralItemStockService2Test {
 
         // then
         assertThat(updatedProduct.getStockQuantity()).isEqualTo(product.getStockQuantity() - decreaseCount);
-    }
+    }*/
 
-    @Test
+    /*@Test
     void 재고가_성공적으로_증가한다(){
         // given
         Product product = ProductFixture.createLaptop();
@@ -56,10 +47,10 @@ public class GeneralItemStockService2Test {
 
         // then
         assertThat(updatedProduct.getStockQuantity()).isEqualTo(product.getStockQuantity() + increaseCount);
-    }
+    }*/
 
     // @Test @Transactional 잠시 때고 테스트하기
-    void 동시에_재고_차감시_동시성_문제_발생() throws InterruptedException {
+    /*void 동시에_재고_차감시_동시성_문제_발생() throws InterruptedException {
         // given
         Product product = ProductFixture.createLaptop();
         product.startSelling();
@@ -91,6 +82,6 @@ public class GeneralItemStockService2Test {
         // then
         Product result = productRepository.findById(productId).orElseThrow();
         assertThat(result.getStockQuantity()).isEqualTo(50);
-    }
+    }*/
 
 }

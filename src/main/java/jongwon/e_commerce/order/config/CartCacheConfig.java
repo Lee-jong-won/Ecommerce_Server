@@ -10,7 +10,6 @@ import java.util.concurrent.TimeUnit;
 
 @Configuration
 public class CartCacheConfig {
-
     @Bean
     public Cache<String, Cart> cartCache(){
         return Caffeine.newBuilder()

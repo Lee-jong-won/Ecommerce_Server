@@ -1,30 +1,49 @@
 package jongwon.e_commerce.payment.domain;
 
-import jongwon.e_commerce.order.domain.Order;
-import jongwon.e_commerce.order.domain.OrderItem;
-import jongwon.e_commerce.payment.exception.DuplicatePayAttemptException;
 import jongwon.e_commerce.payment.exception.InvalidPayStatusException;
 import lombok.Builder;
 import lombok.Getter;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.UUID;
-
-@Builder
 @Getter
 public class PayRequest {
 
     private Long id;
+    private Long orderId;
     private String paymentKey;
+    private String tid;
     private PGType pgType;
     private PayStatus payStatus;
     private long payAmount;
-    private Long orderId;
 
-    public void setPayStatus(PayStatus payStatus){
-        this.payStatus = payStatus;
+    public PayRequest(
+            Long orderId,
+            String paymentKey,
+            String tid,
+            PGType pgType,
+            long payAmount
+    ){
+        this(null, orderId, paymentKey, tid, pgType, PayStatus.PENDING, payAmount);
     }
+
+    @Builder
+    public PayRequest(
+            Long id,
+            Long orderId,
+            String paymentKey,
+            String tid,
+            PGType pgType,
+            PayStatus payStatus,
+            long payAmount
+    ) {
+        this.id = id;
+        this.paymentKey = paymentKey;
+        this.tid = tid;
+        this.pgType = pgType;
+        this.payStatus = payStatus;
+        this.payAmount = payAmount;
+        this.orderId = orderId;
+    }
+
 
     // 결제 취소 (승인 성공 후에만 가능)
     public void refund() {
@@ -81,20 +100,6 @@ public class PayRequest {
             );
         }
         this.payStatus = PayStatus.COMPLETE;
-    }
-
-    public static PayRequest from(Long orderId,
-                                  String paymentKey,
-                                  long payAmount,
-                                  PGType pgType){
-        return PayRequest.
-                builder().
-                orderId(orderId).
-                payAmount(payAmount).
-                payStatus(PayStatus.PENDING).
-                paymentKey(paymentKey).
-                pgType(pgType).
-                build();
     }
 
 }

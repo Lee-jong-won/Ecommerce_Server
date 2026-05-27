@@ -1,48 +1,34 @@
 package jongwon.e_commerce.member.domain;
 
-import jongwon.e_commerce.support.fixture.MemberFixture;
+import jongwon.e_commerce.member.exception.WrongPasswordException;
+import jongwon.e_commerce.mock.stub.TestClockHolder;
 import org.junit.jupiter.api.Test;
 
-import java.time.LocalDateTime;
-
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class MemberTest {
 
     @Test
-    void MemberCreate로부터_Member가_정상적으로_생성된다() {
-        // given
-        MemberCreate memberCreate = MemberCreate.builder()
-                .loginId("testUser")
-                .password("password123")
-                .memberName("홍길동")
-                .email("test@example.com")
-                .addr("서울시 강남구")
-                .build();
-
-        // when
-        Member member = Member.createMember(memberCreate);
-
-        // then
-        assertThat(member).isNotNull();
-        assertThat(member.getLoginId()).isEqualTo("testUser");
-        assertThat(member.getPassword()).isEqualTo("password123");
-        assertThat(member.getMemberName()).isEqualTo("홍길동");
-        assertThat(member.getEmail()).isEqualTo("test@example.com");
-        assertThat(member.getAddr()).isEqualTo("서울시 강남구");
-    }
-
-    @Test
     void login시_lastLogin값이_변경된다(){
         // given
-        Member member = MemberFixture.builder().build().create();
-        LocalDateTime loginAt = LocalDateTime.of(2026, 4, 3, 12, 30);
+        Member member = Member.builder().lastLoginAt(100L).build();
+        long loginAt = new TestClockHolder(300L).mills();
 
         // when
         Member loginMember = member.login(loginAt);
 
         // then
         assertThat(loginMember.getLastLoginAt()).isEqualTo(loginAt);
+    }
+
+    @Test
+    void 비밀번호_불일치시_예외가_발생한다(){
+        // given
+        Member member = Member.builder().password("1234").build();
+
+        // when && then
+        assertThrows(WrongPasswordException.class, () -> member.checkPassword("0000"));
     }
 
 }

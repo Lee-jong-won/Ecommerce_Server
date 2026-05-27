@@ -9,7 +9,6 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-@Builder
 @Getter
 public class Product {
 
@@ -21,13 +20,26 @@ public class Product {
     private Integer version;
     private Long originalProductId;
 
-    // 새로운 상품 생성은 항상 이 메소드를 통해서만
-    public static Product from(String productName, int productPrice) {
-        return Product.builder().
-                productName(productName).
-                productStatus(ProductStatus.READY).
-                version(0).
-                productPrice(productPrice).build();
+    public Product(String productName, int productPrice) {
+        this(null, productName, productPrice, ProductStatus.READY, 0, 0, null);
+    }
+
+    @Builder
+    public Product(Long productId,
+                   String productName,
+                   int productPrice,
+                   ProductStatus productStatus,
+                   int stockQuantity,
+                   Integer version,
+                   Long originalProductId
+                   ){
+        this.productId = productId;
+        this.productName = productName;
+        this.productPrice = productPrice;
+        this.productStatus = productStatus;
+        this.stockQuantity = stockQuantity;
+        this.version = version;
+        this.originalProductId = originalProductId;
     }
 
     public Product createPopularProduct(){

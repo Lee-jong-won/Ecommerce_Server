@@ -5,10 +5,7 @@ import jongwon.e_commerce.order.exception.InvalidOrderStateException;
 import lombok.Builder;
 import lombok.Getter;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.UUID;
 
 import static java.util.stream.Collectors.toList;
 
@@ -16,44 +13,37 @@ import static java.util.stream.Collectors.toList;
 public class Order {
 
     private Long id;
-    private String orderId;
     private Long memberId;
-    private String orderName;
-    private LocalDateTime orderedAt;
+    private long orderedAt;
+    private String orderId;
     private List<OrderItem> orderItems;
     private OrderStatus orderStatus;
     private long totalAmount;
 
-    public void setOrderStatus(OrderStatus orderStatus){
-        this.orderStatus = orderStatus;
-    }
-
-    private int calculateTotalAmount(List<OrderItem> orderItems){
-        int sum = 0;
-        for(OrderItem orderItem : orderItems){
-            sum += orderItem.calculateAmount();
-        }
-        return sum;
+    public Order(Long memberId, long orderedAt, String orderId, List<OrderItem> orderItems, int totalAmount){
+        this(null, memberId, orderedAt, orderId, orderItems, OrderStatus.ORDERED, totalAmount);
     }
 
     @Builder
-    public Order(Long memberId,
-                 LocalDateTime orderedAt,
+    public Order(Long id,
+                 Long memberId,
+                 long orderedAt,
                  String orderId,
                  List<OrderItem> orderItems,
-                 String orderName){
+                 OrderStatus orderStatus,
+                 long totalAmount){
+        this.id = id;
         this.memberId = memberId;
         this.orderedAt = orderedAt;
         this.orderId = orderId;
-        this.orderItems = orderItems;
-        this.orderName = orderName;
-        this.totalAmount = calculateTotalAmount(orderItems);
+        this.orderItems = orderItems != null ? List.copyOf(orderItems) : List.of();
+        this.orderStatus = orderStatus;
+        this.totalAmount = totalAmount;
     }
 
     public List<Long> getProductIds(){
         return orderItems.stream().map(OrderItem::getProductId).collect(toList());
     }
-
 
     public void place(OrderValidator orderValidator){
         orderValidator.validate(this);
@@ -64,25 +54,17 @@ public class Order {
         this.orderStatus = OrderStatus.ORDERED;
     }
 
-    // 결제 전처리 성공 시
-    public void paymentPending() {
-        if(this.orderStatus != OrderStatus.ORDERED){
-            throw new InvalidOrderStateException("주문 된 상태에서만, 결제 진행 중으로 처리 가능합니다.");
-        }
-        setOrderStatus(OrderStatus.PAYMENT_PENDING);
-    }
-
     // 결제 실패 시
     public void fail(){
-        if(this.orderStatus != OrderStatus.PAYMENT_PENDING){
+        if(this.orderStatus != OrderStatus.ORDERED){
             throw new InvalidOrderStateException("결제 진행 중 상태에서만, 실패 처리가 가능합니다.");
         }
-        setOrderStatus(OrderStatus.FAIL);
+        this.orderStatus = OrderStatus.FAIL;
     }
 
     // PG로부터 결제 승인 성공 응답을 받을 시
     public void paid() {
-        if (this.orderStatus != OrderStatus.PAYMENT_PENDING) {
+        if (this.orderStatus != OrderStatus.ORDERED) {
             throw new InvalidOrderStateException("결제 진행 중 상태에서만 결제 성공 처리 가능합니다.");
         }
         this.orderStatus = OrderStatus.PAID;
@@ -93,7 +75,6 @@ public class Order {
         if(this.orderStatus != OrderStatus.PAID){
             throw new InvalidOrderStateException("결제가 완료된 상태 에서만 취소 처리 가능합니다.");
         }
-        setOrderStatus(OrderStatus.CANCEL);
+        this.orderStatus = OrderStatus.CANCEL;
     }
-
 }

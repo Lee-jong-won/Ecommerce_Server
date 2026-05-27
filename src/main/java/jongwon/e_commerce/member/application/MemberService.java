@@ -1,7 +1,7 @@
 package jongwon.e_commerce.member.application;
 
-import jongwon.e_commerce.common.exception.ResourceNotFoundException;
-import jongwon.e_commerce.member.domain.LoginForm;
+import jongwon.e_commerce.common.application.ClockHolder;
+import jongwon.e_commerce.common.application.UuidHolder;
 import jongwon.e_commerce.member.domain.Member;
 import jongwon.e_commerce.member.domain.MemberCreate;
 import jongwon.e_commerce.member.repository.MemberRepository;
@@ -10,8 +10,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
-
 @Service
 @Builder
 @RequiredArgsConstructor
@@ -19,24 +17,24 @@ import java.time.LocalDateTime;
 public class MemberService {
 
     private final MemberRepository memberRepository;
-
-    public Member getByLoginId(String loginId){
-        return memberRepository.getByLoginId(loginId);
-    }
+    private final UuidHolder uuidHolder;
+    private final ClockHolder clockHolder;
 
     @Transactional
     public Member create(MemberCreate memberCreate){
-        Member member = Member.createMember(memberCreate);
-        member = memberRepository.save(member);
+        Member member = createMember(memberCreate);
+        memberRepository.save(member);
         return member;
     }
 
-    @Transactional
-    public void login(LoginForm loginForm){
-        Member member = memberRepository.findByloginId(loginForm.getLoginId()).
-                orElseThrow(
-                        () -> new ResourceNotFoundException("User", loginForm.getLoginId())
-                );
-        member.login(LocalDateTime.now());
+    public static Member createMember(MemberCreate memberCreate){
+
+        return new Member(
+                memberCreate.getLoginId(),
+                memberCreate.getPassword(),
+                memberCreate.getMemberName(),
+                memberCreate.getEmail(),
+                memberCreate.getAddr());
     }
+
 }

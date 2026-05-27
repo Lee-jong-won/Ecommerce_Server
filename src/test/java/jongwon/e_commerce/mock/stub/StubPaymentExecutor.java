@@ -1,10 +1,11 @@
 package jongwon.e_commerce.mock.stub;
 
 import jongwon.e_commerce.payment.domain.PGType;
+import jongwon.e_commerce.payment.domain.PayRequest;
 import jongwon.e_commerce.payment.exception.PayApproveException;
-import jongwon.e_commerce.payment.infrastructure.gateway.PaymentExecutor;
-import jongwon.e_commerce.payment.infrastructure.gateway.dto.PayApproveAttempt;
-import jongwon.e_commerce.payment.infrastructure.gateway.dto.result.PayResult;
+import jongwon.e_commerce.payment.application.gateway.PaymentExecutor;
+import jongwon.e_commerce.payment.application.gateway.dto.PayOrderAttempt;
+import jongwon.e_commerce.payment.application.gateway.dto.result.PayResult;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
@@ -27,7 +28,7 @@ public class StubPaymentExecutor implements PaymentExecutor {
     }
 
     @Override
-    public PayResult executePayApprove(PayApproveAttempt request) {
+    public PayResult executePayApprove(PayRequest request) {
         if(payApproveException != null) throw payApproveException;
         return payResult;
     }

@@ -34,7 +34,7 @@ public class PayRequestRepositoryImpl implements PayRequestRepository {
     @Override
     public PayRequest getById(Long id) {
         return findById(id).orElseThrow(
-                () -> new ResourceNotFoundException("Pay Request", id)
+                () -> new ResourceNotFoundException("PaymentLedger Request", id)
         );
     }
 
@@ -46,7 +46,7 @@ public class PayRequestRepositoryImpl implements PayRequestRepository {
     @Override
     public PayRequest getByPaymentKey(String paymentKey) {
         return findByPaymentKey(paymentKey).orElseThrow(
-                () -> new ResourceNotFoundException("Pay Request", paymentKey)
+                () -> new ResourceNotFoundException("PaymentLedger Request", paymentKey)
         );
     }
 }

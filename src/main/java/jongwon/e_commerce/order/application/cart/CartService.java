@@ -20,23 +20,19 @@ public class CartService {
 
     public Map.Entry<String, Integer> placeCart(CartCreate cartCreate){
         Cart cart = mapFrom(cartCreate);
-        String cartId = createCartId();
+        String cartId = Cart.createCartId();
 
         cartValidator.validate(cart);
 
         cartStore.put(cartId, cart);
 
-        return Map.entry(cartId, cart.getTotalAmount());
+        return Map.entry(cartId, cart.calculateTotalAmount());
     }
 
     private Cart mapFrom(CartCreate cartCreate){
-        return Cart.builder().
-                cartLineItems(cartCreate.getCartLineItemCreates().
-                        stream().
-                        map(this::toCartLineItem).
-                        collect(Collectors.toList())).
-                orderName(cartCreate.getOrderName()).
-                build();}
+        return new Cart(cartCreate.getCartLineItemCreates().
+                stream().map(this::toCartLineItem).collect(Collectors.toList()));
+    }
 
     private Cart.CartLineItem toCartLineItem(CartCreate.CartLineItemCreate cartLineItemCreate){
         return Cart.CartLineItem.
@@ -45,12 +41,5 @@ public class CartService {
                 productName(cartLineItemCreate.getProductName()).
                 stockQuantity(cartLineItemCreate.getStockQuantity()).
                 orderPrice(cartLineItemCreate.getOrderPrice()).build();
-    }
-
-    private String createCartId(){
-        String timestamp = DateTimeFormatter.ofPattern("yyyyMMddHHmmssSSS")
-                .format(LocalDateTime.now());
-        String random = UUID.randomUUID().toString().substring(0, 8);
-        return "Cart-" + timestamp + "-" + random;
     }
 }

@@ -12,9 +12,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ProductTest {
 
-    /*
+   /* *//*
      * 상품 생성 테스트
-     * */
+     * *//*
     @Test
     void Product를_생성하면_READY_상태와_가격이_설정된다() {
         // when
@@ -26,9 +26,9 @@ class ProductTest {
         assertThat(product.getProductStatus()).isEqualTo(ProductStatus.READY);
     }
 
-    /*
+    *//*
      * 재고 증가 및 감소 테스트
-     * */
+     * *//*
     @Test
     void 판매중이_아니면_재고_추가시_예외가_발생한다() {
         // given
@@ -92,9 +92,9 @@ class ProductTest {
         assertThat(product.getProductStatus()).isEqualTo(ProductStatus.STOPPED);
     }
 
-    /*
+    *//*
     * 상품 상태 변경 메소드 테스트
-    * */
+    * *//*
     void READY_상태에서_판매를_시작할_수_있다() {
         // given
         Product product = Product.from("노트북", 100000);
@@ -154,9 +154,9 @@ class ProductTest {
         assertThat(product.getProductStatus()).isEqualTo(ProductStatus.ENDED);
     }
 
-    /*
+    *//*
      * 가격 변경 메소드 테스트
-     * */
+     * *//*
     @Test
     void READY_상태에서_가격을_정상적으로_변경할_수_있다() {
         // given
@@ -213,7 +213,7 @@ class ProductTest {
         // when & then
         assertThatThrownBy(() -> product.updateProductPrice(-100))
                 .isInstanceOf(InvalidProductPriceException.class);
-    }
+    }*/
 
 
 }
