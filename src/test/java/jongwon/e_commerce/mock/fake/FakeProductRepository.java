@@ -22,7 +22,6 @@ public class FakeProductRepository implements ProductRepository {
                     .productName(product.getProductName())
                     .productPrice(product.getProductPrice())
                     .productStatus(product.getProductStatus())
-                    .stockQuantity(product.getStockQuantity())
                     .build();
             data.add(newProduct);
             return newProduct;

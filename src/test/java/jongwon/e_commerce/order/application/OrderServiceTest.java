@@ -1,8 +1,8 @@
 package jongwon.e_commerce.order.application;
 
 import jongwon.e_commerce.mock.stub.TestClockHolder;
-import jongwon.e_commerce.order.application.cart.CartStore;
-import jongwon.e_commerce.order.domain.Cart;
+import jongwon.e_commerce.cart.repository.CartStore;
+import jongwon.e_commerce.cart.domain.Cart;
 import jongwon.e_commerce.order.domain.Order;
 import jongwon.e_commerce.order.domain.OrderItem;
 import jongwon.e_commerce.order.domain.OrderStatus;
@@ -27,44 +27,60 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 @Transactional
 class OrderServiceTest {
     OrderService orderService;
-    Product product1;
-    Product product2;
+    List<Product> products;
+
     @Autowired
     CartStore cartStore;
+
     @Autowired
     ProductRepository productRepository;
+
     @Autowired
     OrderRepository orderRepository;
+
     @Autowired
     OrderValidator orderValidator;
 
     @BeforeEach
-    public void init(){
-        product1 = productRepository.save(aProduct().productPrice(1000).productName("상품1").build());
-        product2 = productRepository.save(aProduct().productPrice(2000).productName("상품2").build());
-        orderService = new OrderService(orderRepository, orderValidator, cartStore, new TestClockHolder(100));
+    void init() {
+        products = asList(
+                productRepository.save(
+                        aProduct()
+                                .productPrice(1000)
+                                .productName("상품1")
+                                .build()
+                ),
+                productRepository.save(
+                        aProduct()
+                                .productPrice(2000)
+                                .productName("상품2")
+                                .build()
+                )
+        );
+
+        orderService = new OrderService(
+                orderRepository,
+                orderValidator,
+                cartStore,
+                new TestClockHolder(100)
+        );
     }
 
     @Test
-    void 카트로부터_주문이_정상적으로_저장된다(){
+    void 카트로부터_주문이_정상적으로_저장된다() {
+
         // given
-        Cart cart = aCart().cartLineItems(
-                asList(
-                        anCartLineItem().
-                                productId(product1.getProductId()).
-                                orderPrice(product1.getProductPrice()).
-                                productName(product1.getProductName()).
-                                stockQuantity(1).
-                                build(),
-                        anCartLineItem().
-                                productId(product2.getProductId()).
-                                orderPrice(product2.getProductPrice()).
-                                productName(product2.getProductName()).
-                                stockQuantity(2).
-                                build()
-                )
-        ).build();
+        List<Cart.CartLineItem> cartLineItems = asList(
+                createCartLineItem(products.get(0), 1),
+                createCartLineItem(products.get(1), 2)
+        );
+
+        Cart cart = aCart()
+                .cartLineItems(cartLineItems)
+                .build();
+
         String cartId = Cart.createCartId();
+
         cartStore.put(cartId, cart);
 
         // when
@@ -72,24 +88,40 @@ class OrderServiceTest {
 
         // then
         Order order = orderRepository.getByOrderId(cartId);
+
         assertThat(order.getMemberId()).isEqualTo(1L);
         assertThat(order.getOrderedAt()).isEqualTo(100);
-        assertThat(order.getOrderItems().size()).isEqualTo(2);
         assertThat(order.getOrderStatus()).isEqualTo(OrderStatus.ORDERED);
+        assertThat(order.getOrderItems().size()).isEqualTo(2);
         assertThat(order.getTotalAmount()).isEqualTo(5000);
 
         List<OrderItem> orderItems = order.getOrderItems();
 
-        OrderItem orderItem1 = orderItems.get(0);
-        assertThat(orderItem1.getOrderQuantity()).isEqualTo(1);
-        assertThat(orderItem1.getOrderPrice()).isEqualTo(product1.getProductPrice());
-        assertThat(orderItem1.getProductName()).isEqualTo(product1.getProductName());
-        assertThat(orderItem1.getProductId()).isEqualTo(product1.getProductId());
+        for (int i = 0; i < orderItems.size(); i++) {
 
-        OrderItem orderItem2 = orderItems.get(1);
-        assertThat(orderItem2.getOrderQuantity()).isEqualTo(2);
-        assertThat(orderItem2.getOrderPrice()).isEqualTo(product2.getProductPrice());
-        assertThat(orderItem2.getProductName()).isEqualTo(product2.getProductName());
-        assertThat(orderItem2.getProductId()).isEqualTo(product2.getProductId());
+            Cart.CartLineItem cartLineItem = cartLineItems.get(i);
+            OrderItem orderItem = orderItems.get(i);
+
+            assertThat(orderItem.getProductId())
+                    .isEqualTo(cartLineItem.getProductId());
+
+            assertThat(orderItem.getProductName())
+                    .isEqualTo(cartLineItem.getProductName());
+
+            assertThat(orderItem.getOrderPrice())
+                    .isEqualTo(cartLineItem.getOrderPrice());
+
+            assertThat(orderItem.getOrderQuantity())
+                    .isEqualTo(cartLineItem.getStockQuantity());
+        }
+    }
+
+    private Cart.CartLineItem createCartLineItem(Product product, int quantity) {
+        return anCartLineItem()
+                .productId(product.getProductId())
+                .productName(product.getProductName())
+                .orderPrice(product.getProductPrice())
+                .stockQuantity(quantity)
+                .build();
     }
 }

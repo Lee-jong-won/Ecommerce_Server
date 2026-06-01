@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.Type;
 
+import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.util.Map;
 
@@ -41,7 +42,7 @@ public class PaymentLedgeEntity {
 
     @Column(name = "created_at", nullable = false, updatable = false,
             insertable = false, columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
-    private long createdAt;
+    private LocalDateTime createdAt;
 
     public static PaymentLedgeEntity from(PaymentLedger paymentLedger){
         PaymentLedgeEntity jpaEntity = new PaymentLedgeEntity();

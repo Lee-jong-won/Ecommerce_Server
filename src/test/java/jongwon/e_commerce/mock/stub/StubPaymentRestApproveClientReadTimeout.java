@@ -1,8 +1,7 @@
 package jongwon.e_commerce.mock.stub;
 
-import jongwon.e_commerce.payment.application.gateway.dto.result.PayResult;
-import jongwon.e_commerce.payment.application.gateway.dto.PayOrderAttempt;
-import jongwon.e_commerce.payment.application.gateway.PaymentClient;
+import jongwon.e_commerce.payment.domain.result.PayResult;
+import jongwon.e_commerce.payment.application.approve.PaymentClient;
 import jongwon.e_commerce.payment.domain.PayRequest;
 import org.springframework.web.client.ResourceAccessException;
 

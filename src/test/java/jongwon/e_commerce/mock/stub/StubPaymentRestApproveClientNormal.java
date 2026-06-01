@@ -1,11 +1,9 @@
 package jongwon.e_commerce.mock.stub;
 
-import jongwon.e_commerce.payment.application.gateway.dto.result.PayResult;
-import jongwon.e_commerce.payment.application.gateway.dto.PayOrderAttempt;
-import jongwon.e_commerce.payment.application.gateway.PaymentClient;
-import jongwon.e_commerce.payment.application.gateway.dto.PayResultResponseMapper;
+import jongwon.e_commerce.payment.domain.result.PayResult;
+import jongwon.e_commerce.payment.application.approve.PaymentClient;
 import jongwon.e_commerce.payment.domain.PayRequest;
-import jongwon.e_commerce.payment.infrastructure.toss.dto.TossPaymentApproveResponse;
+import jongwon.e_commerce.payment.infrastructure.gateway.toss.dto.TossPaymentApproveResponse;
 
 public class StubPaymentRestApproveClientNormal implements PaymentClient {
 

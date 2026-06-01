@@ -2,7 +2,7 @@ package jongwon.e_commerce;
 
 import jongwon.e_commerce.member.domain.Member;
 import jongwon.e_commerce.mock.stub.TestClockHolder;
-import jongwon.e_commerce.order.domain.Cart;
+import jongwon.e_commerce.cart.domain.Cart;
 import jongwon.e_commerce.order.domain.Order;
 import jongwon.e_commerce.order.domain.OrderItem;
 import jongwon.e_commerce.order.domain.OrderStatus;
@@ -12,8 +12,6 @@ import jongwon.e_commerce.payment.domain.PayStatus;
 import jongwon.e_commerce.payment.domain.PaymentLedger;
 import jongwon.e_commerce.product.domain.Product;
 import jongwon.e_commerce.product.domain.ProductStatus;
-
-import java.util.Arrays;
 
 public class Fixtures {
 
@@ -42,9 +40,7 @@ public class Fixtures {
         return Product.builder()
                 .productName("위대한 종츠비")
                 .productPrice(1000)
-                .stockQuantity(10)
-                .productStatus(ProductStatus.SELLING)
-                .version(0);
+                .productStatus(ProductStatus.SELLING);
     }
 
     public static Order.OrderBuilder anOrder(){
@@ -73,7 +69,6 @@ public class Fixtures {
     public static PaymentLedger.PaymentLedgerBuilder anPaymentLedger(){
         return PaymentLedger.builder().
                 id(1L).
-                payRequestId(1L).
-                createdAt(new TestClockHolder(100).mills());
+                payRequestId(1L);
     }
 }

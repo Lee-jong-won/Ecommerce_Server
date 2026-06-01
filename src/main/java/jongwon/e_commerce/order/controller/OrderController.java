@@ -11,7 +11,7 @@ import jongwon.e_commerce.payment.exception.PayClientException;
 import jongwon.e_commerce.payment.exception.PayGatewayException;
 import jongwon.e_commerce.payment.exception.PayServerException;
 import jongwon.e_commerce.payment.exception.PayUnknownOutcomeException;
-import jongwon.e_commerce.payment.application.gateway.dto.PayOrderAttempt;
+import jongwon.e_commerce.payment.domain.PayOrderAttempt;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

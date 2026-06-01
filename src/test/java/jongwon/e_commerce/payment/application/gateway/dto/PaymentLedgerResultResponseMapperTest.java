@@ -1,9 +1,8 @@
 package jongwon.e_commerce.payment.application.gateway.dto;
 
 import jongwon.e_commerce.payment.domain.PayMethod;
-import jongwon.e_commerce.payment.application.gateway.dto.PayResultResponseMapper;
-import jongwon.e_commerce.payment.application.gateway.dto.result.PayResult;
-import jongwon.e_commerce.payment.infrastructure.toss.dto.TossPaymentApproveResponse;
+import jongwon.e_commerce.payment.domain.result.PayResult;
+import jongwon.e_commerce.payment.infrastructure.gateway.toss.dto.TossPaymentApproveResponse;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

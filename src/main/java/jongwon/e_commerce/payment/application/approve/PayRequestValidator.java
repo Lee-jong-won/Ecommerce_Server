@@ -17,6 +17,7 @@ public class PayRequestValidator {
     void validate(PayRequest payRequest, Order order){
         if(payRequest.getPayAmount() != order.getTotalAmount()) {
             order.fail();
+            orderRepository.save(order);
             throw new InvalidAmountException();
         }
     }

@@ -1,6 +1,6 @@
 package jongwon.e_commerce.order.controller.response;
 
-import jongwon.e_commerce.payment.application.gateway.dto.result.PayResult;
+import jongwon.e_commerce.payment.domain.result.PayResult;
 import lombok.Builder;
 import lombok.Getter;
 

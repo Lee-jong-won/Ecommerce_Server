@@ -1,13 +1,15 @@
 package jongwon.e_commerce.payment.application.approve;
 
 import jongwon.e_commerce.Fixtures;
-import jongwon.e_commerce.order.domain.Cart;
+import jongwon.e_commerce.cart.domain.Cart;
 import jongwon.e_commerce.order.domain.Order;
+import jongwon.e_commerce.order.domain.OrderStatus;
 import jongwon.e_commerce.order.repository.OrderRepository;
-import jongwon.e_commerce.payment.application.gateway.dto.PayOrderAttempt;
+import jongwon.e_commerce.payment.domain.PayOrderAttempt;
 import jongwon.e_commerce.payment.domain.PGType;
 import jongwon.e_commerce.payment.domain.PayRequest;
 import jongwon.e_commerce.payment.domain.PayStatus;
+import jongwon.e_commerce.payment.exception.InvalidAmountException;
 import jongwon.e_commerce.payment.repository.PayRequestRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -17,10 +19,11 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @SpringBootTest
-@Transactional
 @ActiveProfiles("test")
+@Transactional
 class PayRequestServiceTest {
 
     @Autowired
@@ -56,9 +59,11 @@ class PayRequestServiceTest {
     @Test
     void 주문_금액과_결제시도_금액이_다르면_실패한다(){
         // given
-        PayOrderAttempt payOrderAttempt = new PayOrderAttempt("paymentKey", order.getOrderId(), "TOSS", order.getTotalAmount());
+        PayOrderAttempt payOrderAttempt = new PayOrderAttempt("paymentKey", order.getOrderId(), "TOSS", 2 * order.getTotalAmount());
+
+        // when && then
+        assertThrows(InvalidAmountException.class, () -> payRequestService.placePayRequest(payOrderAttempt));
+        Order updatedOrder = orderRepository.getById(order.getId());
+        assertThat(updatedOrder.getOrderStatus()).isEqualTo(OrderStatus.FAIL);
     }
-
-
-
 }

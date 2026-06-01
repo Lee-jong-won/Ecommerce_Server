@@ -1,18 +1,15 @@
 package jongwon.e_commerce.order.application;
 
 import jongwon.e_commerce.common.application.ClockHolder;
-import jongwon.e_commerce.order.application.cart.CartStore;
-import jongwon.e_commerce.order.domain.Cart;
+import jongwon.e_commerce.cart.repository.CartStore;
+import jongwon.e_commerce.cart.domain.Cart;
 import jongwon.e_commerce.order.domain.Order;
 import jongwon.e_commerce.order.domain.OrderItem;
-import jongwon.e_commerce.order.domain.OrderStatus;
 import jongwon.e_commerce.order.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
-import java.util.List;
 import java.util.stream.Collectors;
 
 @Service

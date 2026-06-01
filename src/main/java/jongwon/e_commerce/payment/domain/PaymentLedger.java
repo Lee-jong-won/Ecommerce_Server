@@ -1,6 +1,5 @@
 package jongwon.e_commerce.payment.domain;
 
-import jongwon.e_commerce.payment.application.gateway.dto.result.PayResult;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -17,15 +16,15 @@ public class PaymentLedger {
     private Long payRequestId;
     private OffsetDateTime approvedAt;
     private Map<String, Object> paymentDetail;
-    private long createdAt;
+    private LocalDateTime createdAt;
 
     public PaymentLedger(PayMethod payMethod,
                          long payAmount,
                          Long payRequestId,
                          OffsetDateTime approvedAt,
-                         Map<String, Object> paymentDetail,
-                         long createdAt){
-        this(null, payMethod, payAmount, payRequestId, approvedAt, paymentDetail, createdAt);
+                         Map<String, Object> paymentDetail
+                         ){
+        this(null, payMethod, payAmount, payRequestId, approvedAt, paymentDetail, null);
     }
 
     @Builder
@@ -35,7 +34,7 @@ public class PaymentLedger {
                          Long payRequestId,
                          OffsetDateTime approvedAt,
                          Map<String, Object> paymentDetail,
-                         long createdAt) {
+                         LocalDateTime createdAt) {
         this.id = id;
         this.payMethod = payMethod;
         this.payAmount = payAmount;

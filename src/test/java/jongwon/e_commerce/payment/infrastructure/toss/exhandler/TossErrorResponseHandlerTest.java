@@ -1,7 +1,7 @@
 package jongwon.e_commerce.payment.infrastructure.toss.exhandler;
 
 import jongwon.e_commerce.payment.exception.*;
-import jongwon.e_commerce.payment.infrastructure.toss.exhandler.TossErrorResponseHandler;
+import jongwon.e_commerce.payment.infrastructure.gateway.toss.TossErrorResponseHandler;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.client.HttpClientErrorException;

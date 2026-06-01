@@ -3,7 +3,7 @@ package jongwon.e_commerce.payment.application.gateway.exhandler;
 import jongwon.e_commerce.payment.exception.PayApproveException;
 import jongwon.e_commerce.payment.exception.PayTimeoutException;
 import jongwon.e_commerce.payment.exception.PayServerException;
-import jongwon.e_commerce.payment.application.gateway.exhandler.IOExceptionHandler;
+import jongwon.e_commerce.payment.infrastructure.gateway.IOExceptionHandler;
 import org.apache.hc.core5.http.ConnectionRequestTimeoutException;
 import org.junit.jupiter.api.Test;
 import org.springframework.web.client.ResourceAccessException;

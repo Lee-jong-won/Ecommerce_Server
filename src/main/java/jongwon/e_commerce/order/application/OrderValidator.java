@@ -4,6 +4,7 @@ import jongwon.e_commerce.order.domain.Order;
 import jongwon.e_commerce.order.domain.OrderItem;
 import jongwon.e_commerce.order.exception.EmptyOrderItemsException;
 import jongwon.e_commerce.product.domain.Product;
+import jongwon.e_commerce.product.exception.NotEnoughStockException;
 import jongwon.e_commerce.product.exception.ProductNameChangedException;
 import jongwon.e_commerce.product.exception.ProductPriceChangedException;
 import jongwon.e_commerce.product.repository.ProductRepository;

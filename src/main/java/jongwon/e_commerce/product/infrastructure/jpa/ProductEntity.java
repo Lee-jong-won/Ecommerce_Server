@@ -5,6 +5,7 @@ import jongwon.e_commerce.product.domain.Product;
 import jongwon.e_commerce.product.domain.ProductStatus;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.ColumnDefault;
 
 
 @Getter
@@ -29,10 +30,12 @@ public class ProductEntity {
     private ProductStatus productStatus;
 
     @Column(name = "stock_quantity", nullable = false)
+    @ColumnDefault("0")
     private int stockQuantity;
 
     @Version
     @Column(name = "version", nullable = false)
+    @ColumnDefault("0")
     private Integer version;
 
     @Column(name = "original_product_id")
@@ -45,8 +48,6 @@ public class ProductEntity {
         productEntity.productName = product.getProductName();
         productEntity.productPrice = product.getProductPrice();
         productEntity.productStatus = product.getProductStatus();
-        productEntity.stockQuantity = product.getStockQuantity();
-        productEntity.version = product.getVersion();
         productEntity.originalProductId = product.getOriginalProductId();
 
         return productEntity;
@@ -58,8 +59,6 @@ public class ProductEntity {
                 productName(productName).
                 productPrice(productPrice).
                 productStatus(productStatus).
-                stockQuantity(stockQuantity).
-                version(version).
                 originalProductId(originalProductId).
                 build();
     }

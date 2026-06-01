@@ -2,14 +2,13 @@ package jongwon.e_commerce.payment.infrastructure.toss;
 
 import com.github.tomakehurst.wiremock.WireMockServer;
 import jongwon.e_commerce.config.TossPaymentHttpClientConfigForTest;
-import jongwon.e_commerce.payment.application.gateway.dto.result.PayResult;
+import jongwon.e_commerce.payment.domain.result.PayResult;
 import jongwon.e_commerce.payment.domain.PayRequest;
-import jongwon.e_commerce.payment.infrastructure.toss.config.TossPaymentRetryConfig;
+import jongwon.e_commerce.payment.infrastructure.gateway.toss.TossPayClient;
 import org.apache.hc.client5.http.classic.HttpClient;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.retry.support.RetryTemplate;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
@@ -35,10 +34,7 @@ class TossPaymentRestClientTest {
         HttpClient httpClient = tossPaymentHttpClientConfig.tossHttpClientForTest();
         RestClient restClient = tossPaymentHttpClientConfig.createTossRestClientForTest(httpClient);
 
-        TossPaymentRetryConfig tossPaymentRetryConfig = new TossPaymentRetryConfig();
-        RetryTemplate tossPaymentRetryTemplate = tossPaymentRetryConfig.paymentApproveRetryTemplate();
-
-        tossPaymentHttpClient = new TossPayClient(restClient, tossPaymentRetryTemplate);
+        tossPaymentHttpClient = new TossPayClient(restClient);
     }
 
     @AfterEach
